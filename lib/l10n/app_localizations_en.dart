@@ -714,6 +714,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get voiceGuide => 'Voice cues';
 
   @override
+  String get voiceVolume => 'Voice volume';
+
+  @override
   String get secondTicksTime => 'Second ticks · Time mode';
 
   @override

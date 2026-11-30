@@ -22,6 +22,7 @@ class AppSettings {
     this.secondTicksTime = false,
     this.secondTicksReps = false,
     this.speechSpeed = SpeechSpeed.normal,
+    this.voiceVolume = 1,
     this.keepScreenOn = true,
     this.language,
     this.voices = const {},
@@ -40,6 +41,9 @@ class AppSettings {
 
   final SpeechSpeed speechSpeed;
 
+  /// 음성 안내 크기. 0(무음) ~ 1(최대), 0.1 단위. 비프음과는 따로다.
+  final double voiceVolume;
+
   /// 진행 화면이 열려 있는 동안 화면 꺼짐 방지
   final bool keepScreenOn;
 
@@ -52,6 +56,19 @@ class AppSettings {
   static const countdownChoices = [0, 3, 5];
   static const languageChoices = ['ko', 'en'];
 
+  /// 슬라이더 칸 수. 0.1(10%) 간격.
+  static const voiceVolumeSteps = 10;
+
+  /// 0~1 사이로 맞춘 뒤 10% 단위로 반올림한다. NaN·무한대는 1.
+  static double snapVoiceVolume(double v) {
+    if (v.isNaN || v.isInfinite) return 1;
+    final step = (v.clamp(0.0, 1.0) * voiceVolumeSteps).round().clamp(
+      0,
+      voiceVolumeSteps,
+    );
+    return step / voiceVolumeSteps;
+  }
+
   AppSettings copyWith({
     bool? sound,
     bool? vibration,
@@ -60,6 +77,7 @@ class AppSettings {
     bool? secondTicksTime,
     bool? secondTicksReps,
     SpeechSpeed? speechSpeed,
+    double? voiceVolume,
     bool? keepScreenOn,
     Map<String, String>? voices,
   }) => AppSettings(
@@ -70,6 +88,7 @@ class AppSettings {
     secondTicksTime: secondTicksTime ?? this.secondTicksTime,
     secondTicksReps: secondTicksReps ?? this.secondTicksReps,
     speechSpeed: speechSpeed ?? this.speechSpeed,
+    voiceVolume: voiceVolume ?? this.voiceVolume,
     keepScreenOn: keepScreenOn ?? this.keepScreenOn,
     language: language,
     voices: voices ?? this.voices,
@@ -93,6 +112,7 @@ class AppSettings {
     secondTicksTime: secondTicksTime,
     secondTicksReps: secondTicksReps,
     speechSpeed: speechSpeed,
+    voiceVolume: voiceVolume,
     keepScreenOn: keepScreenOn,
     language: languageChoices.contains(language) ? language : null,
     voices: voices,
@@ -106,6 +126,7 @@ class AppSettings {
     'secondTicksTime': secondTicksTime,
     'secondTicksReps': secondTicksReps,
     'speechSpeed': speechSpeed.name,
+    'voiceVolume': voiceVolume,
     'keepScreenOn': keepScreenOn,
     'language': language,
     'voices': voices,
@@ -129,6 +150,9 @@ class AppSettings {
               .where((e) => e.name == j['speechSpeed'])
               .firstOrNull ??
           d.speechSpeed,
+      voiceVolume: j['voiceVolume'] is num
+          ? snapVoiceVolume((j['voiceVolume'] as num).toDouble())
+          : d.voiceVolume,
       keepScreenOn: j['keepScreenOn'] as bool? ?? d.keepScreenOn,
       language: languageChoices.contains(j['language'])
           ? j['language'] as String

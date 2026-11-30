@@ -495,6 +495,7 @@
   "sound": "소리",
   "vibration": "진동",
   "voiceGuide": "음성 안내",
+  "voiceVolume": "음성 볼륨",
   "secondTicksTime": "1초 소리 · 시간 모드",
   "secondTicksReps": "1초 소리 · 횟수 모드",
   "secondTicksHint": "방향 지시등처럼 1초마다 째깍째깍",

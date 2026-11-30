@@ -653,6 +653,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get voiceGuide => '음성 안내';
 
   @override
+  String get voiceVolume => '음성 볼륨';
+
+  @override
   String get secondTicksTime => '1초 소리 · 시간 모드';
 
   @override

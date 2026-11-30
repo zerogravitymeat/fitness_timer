@@ -186,6 +186,7 @@
   "sound": "Sound",
   "vibration": "Vibration",
   "voiceGuide": "Voice cues",
+  "voiceVolume": "Voice volume",
   "secondTicksTime": "Second ticks · Time mode",
   "secondTicksReps": "Second ticks · Reps mode",
   "secondTicksHint": "Tick-tock every second, like a turn signal",

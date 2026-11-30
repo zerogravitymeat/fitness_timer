@@ -98,6 +98,7 @@ class RunTaskHandler extends TaskHandler {
         vibration: app.vibration,
         voice: app.voice,
         speechRate: app.speechSpeed.ttsRate,
+        voiceVolume: app.voiceVolume,
         ttsLanguage: _cueText.ttsLanguage,
         voiceName: app.voices[_cueText.ttsLanguage],
       ),

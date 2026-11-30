@@ -13,6 +13,7 @@ class CuePlayerSettings {
     this.vibration = true,
     this.voice = true,
     this.speechRate = 0.5,
+    this.voiceVolume = 1,
     this.ttsLanguage = 'ko-KR',
     this.voiceName,
   });
@@ -23,6 +24,9 @@ class CuePlayerSettings {
 
   /// flutter_tts 기준 Android 보통 속도 0.5
   final double speechRate;
+
+  /// 음성 안내 크기. 0 ~ 1.
+  final double voiceVolume;
 
   /// TTS 언어 (예: "ko-KR", "en-US")
   final String ttsLanguage;
@@ -105,6 +109,7 @@ class CuePlayer {
       await tts.setLanguage(settings.ttsLanguage);
       await TtsVoices.apply(tts, settings.ttsLanguage, settings.voiceName);
       await tts.setSpeechRate(settings.speechRate);
+      await tts.setVolume(settings.voiceVolume);
       await tts.setQueueMode(0); // flush: 새 안내가 이전 안내를 끊는다
       await tts.awaitSpeakCompletion(false);
       _tts = tts;

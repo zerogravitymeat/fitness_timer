@@ -80,6 +80,20 @@ void main() {
       });
       expect(bad.countdownSeconds, 3);
       expect(bad.speechSpeed, SpeechSpeed.normal);
+      expect(bad.voiceVolume, 1);
+    });
+
+    test('음성 볼륨: 저장·복원, 범위 밖과 이상한 값은 0~1의 10% 단위', () {
+      const s = AppSettings(voiceVolume: 0.4);
+      expect(const AppSettings().voiceVolume, 1);
+      expect(AppSettings.fromJson(s.toJson()).voiceVolume, 0.4);
+      expect(s.copyWith(sound: false).voiceVolume, 0.4);
+      expect(s.withLanguage('en').voiceVolume, 0.4);
+      expect(AppSettings.fromJson({'voiceVolume': 1.8}).voiceVolume, 1);
+      expect(AppSettings.fromJson({'voiceVolume': -0.2}).voiceVolume, 0);
+      expect(AppSettings.fromJson({'voiceVolume': 0.34}).voiceVolume, 0.3);
+      expect(AppSettings.fromJson({'voiceVolume': 'loud'}).voiceVolume, 1);
+      expect(AppSettings.snapVoiceVolume(double.nan), 1);
     });
 
     test('SettingsStore: 저장 후 다시 불러오기', () async {

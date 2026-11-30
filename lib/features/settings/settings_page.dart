@@ -89,6 +89,8 @@ class _SettingsPageState extends State<SettingsPage> {
     await _tts.setLanguage(language);
     await TtsVoices.apply(_tts, language, _voiceName(s));
     await _tts.setSpeechRate(s.speechSpeed.ttsRate);
+    await _tts.setVolume(s.voiceVolume);
+    await _tts.stop();
     await _tts.speak(text);
   }
 
@@ -155,6 +157,39 @@ class _SettingsPageState extends State<SettingsPage> {
                     title: Text(context.l10n.voiceGuide),
                     value: s.voice,
                     onChanged: (v) => set(s.copyWith(voice: v)),
+                  ),
+                  ListTile(
+                    enabled: s.voice,
+                    title: Text(context.l10n.voiceVolume),
+                    trailing: Text(
+                      '${(s.voiceVolume * 100).round()}%',
+                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                        color: s.voice
+                            ? Theme.of(context).colorScheme.onSurface
+                            : Theme.of(context).disabledColor,
+                      ),
+                    ),
+                    subtitle: Slider(
+                      value: s.voiceVolume,
+                      min: 0,
+                      max: 1,
+                      divisions: AppSettings.voiceVolumeSteps,
+                      label: '${(s.voiceVolume * 100).round()}%',
+                      onChanged: s.voice
+                          ? (v) => set(
+                              s.copyWith(
+                                voiceVolume: AppSettings.snapVoiceVolume(v),
+                              ),
+                            )
+                          : null,
+                      onChangeEnd: s.voice && _voiceAvailable == true
+                          ? (v) => _preview(
+                              s.copyWith(
+                                voiceVolume: AppSettings.snapVoiceVolume(v),
+                              ),
+                            )
+                          : null,
+                    ),
                   ),
                   // 소리가 꺼져 있으면 1초 소리도 나지 않는다
                   SwitchListTile(

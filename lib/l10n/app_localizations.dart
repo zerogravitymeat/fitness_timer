@@ -1215,6 +1215,12 @@ abstract class AppLocalizations {
   /// **'음성 안내'**
   String get voiceGuide;
 
+  /// No description provided for @voiceVolume.
+  ///
+  /// In ko, this message translates to:
+  /// **'음성 볼륨'**
+  String get voiceVolume;
+
   /// No description provided for @secondTicksTime.
   ///
   /// In ko, this message translates to:
